@@ -19,10 +19,15 @@ body {
 .flat #scene { display: none; }
 .flat { background: radial-gradient(circle at 50% 55%, #f0622d, var(--crimson) 70%); }
 
+#load { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; font-weight: 700; transition: opacity .3s, visibility .3s; }
+#load img { animation: hop .5s ease-out infinite alternate; }
+@keyframes hop { from { transform: translateY(8px) scale(1.08, .92); } to { transform: translateY(-22px); } }
+.ready #load, .frozen #load { opacity: 0; visibility: hidden; }
+
 /* 먹는 중 */
 #hud, #end { position: fixed; inset: 0; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; }
 #hud { justify-content: flex-end; padding: calc(18px + env(safe-area-inset-top)) var(--edge) calc(18px + env(safe-area-inset-bottom)); transition: opacity .3s; }
-.leaving #hud, .ended #hud { opacity: 0; }
+body:not(.ready, .frozen) #hud, .leaving #hud, .ended #hud { opacity: 0; }
 @keyframes land { from { transform: scale(1.7); opacity: 0; } }
 
 footer { text-align: center; }

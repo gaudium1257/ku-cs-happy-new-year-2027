@@ -42,7 +42,7 @@ export function createMascot() {
   const body = mesh(sph, mat('#fff', { map: skin(), roughness: 0.7 }))
   ball.add(body)
 
-  const ink = new THREE.MeshStandardMaterial({ color: INK, roughness: 0.25 })
+  const ink = mat(INK, { roughness: 0.25 })
   const on = (yaw, pitch, r = 1) => new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(r)
   const face = (obj, yaw, pitch, r) => { obj.position.copy(on(yaw, pitch, r)); obj.lookAt(on(yaw, pitch, 5)); ball.add(obj); return obj }
 
@@ -76,7 +76,7 @@ export function createMascot() {
   // 양머리 수건: 붉은 양의 해(정미년)
   const towel = mat('#fffdf6', { roughness: 1 })
   const hat = new THREE.Group(); hat.rotation.x = -0.3; ball.add(hat)
-  hat.add(mesh(new THREE.SphereGeometry(1.045, 40, 12, 0, Math.PI * 2, 0, 0.72), new THREE.MeshStandardMaterial({ color: '#fffdf6', roughness: 1, side: THREE.DoubleSide })))
+  hat.add(mesh(new THREE.SphereGeometry(1.045, 40, 12, 0, Math.PI * 2, 0, 0.72), mat('#fffdf6', { side: THREE.DoubleSide })))
   const hem = mesh(new THREE.TorusGeometry(1.045 * Math.sin(0.72), 0.075, 12, 48), towel, 0, 1.045 * Math.cos(0.72), 0); hem.rotation.x = Math.PI / 2; hat.add(hem)
   for (const s of [-1, 1]) {
     const bun = new THREE.Group(); bun.position.set(s * 0.93, 0.62, 0.12); bun.rotation.y = s * 0.55

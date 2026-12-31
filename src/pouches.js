@@ -64,7 +64,7 @@ export function createPouches(places) {
   const atlas = canvasTexture(1024, 1024, (c) => {
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff1b8'; c.strokeStyle = 'rgba(90,5,25,.4)'; c.lineJoin = 'round'
     WORDS.forEach((w, k) => {
-      let f = 190; do { f -= 6; c.font = `${f}px ${DISPLAY}` } while (c.measureText(w).width > 214)
+      c.font = `100px ${DISPLAY}`; const f = Math.min(184, (214 / c.measureText(w).width) * 100); c.font = `${f}px ${DISPLAY}`
       const x = (k % 4) * 256 + 128, y = ((k / 4) | 0) * 256 + 134; c.lineWidth = f / 14; c.strokeText(w, x, y); c.fillText(w, x, y)
     })
   })

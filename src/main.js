@@ -17,7 +17,7 @@ async function boot() {
   const { createWorld } = await import('./world.js')
   const world = createWorld(document.querySelector('#scene'))
 
-  world.warm()
+  await world.warm()
 
   let t = calm ? REVEAL + 3 : 0, speed = 1, held = false, last = 0, time = 0, popped = 99, slow = 16, eased = 0
   const hold = (v) => { held = v; document.body.classList.toggle('held', v) }

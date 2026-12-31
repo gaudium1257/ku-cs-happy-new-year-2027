@@ -16,7 +16,8 @@ export function rng(seed) {
   }
 }
 
-export const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.78, ...o })
+// 폰에서 컴파일도 그리기도 가벼운 무광 재질. roughness가 낮은 것만 광택을 준다
+export const mat = (color, { roughness = 1, ...o } = {}) => (roughness < 0.45 ? new THREE.MeshPhongMaterial({ color, shininess: 60, specular: '#555', ...o }) : new THREE.MeshLambertMaterial({ color, ...o }))
 
 export function mesh(geo, material, x = 0, y = 0, z = 0, o = {}) {
   const m = new THREE.Mesh(geo, typeof material === 'object' ? material : mat(material))

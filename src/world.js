@@ -86,7 +86,7 @@ export function createWorld(canvas) {
     renderer.render(scene, camera)
   }
   // 셰이더와 텍스처를 미리 올려 두어 재생 중에 멈칫하지 않게 한다
-  const warm = () => { for (const s of STAGES) render(s.key, s.key, 99); render(REVEAL + 1, 1, 0.3); render(0, 0, 99) }
+  const warm = async () => { await renderer.compileAsync(scene, camera); for (const s of STAGES) render(s.key, s.key, 99); render(REVEAL + 1, 1, 0.3); render(0, 0, 99) }
   // 버거운 기기에서는 선명도를 한 단계씩 낮춰 끊김을 막는다
   const ease = () => { if (sharp > 1) { sharp = Math.max(1, sharp - 0.35); resize() } }
   return { render, warm, ease }
