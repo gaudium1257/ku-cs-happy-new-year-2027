@@ -45,13 +45,12 @@ async function boot() {
     world.render(t, time, popped); hud.update(t)
     if (dt > 0) { slow += (dt * 1000 - slow) * 0.06; if (slow > 23 && now - eased > 900) { world.ease(); eased = now } }
   }
+  clearTimeout(rescue); document.body.classList.remove('flat')
   document.body.classList.add('ready')
   requestAnimationFrame(loop)
 }
 
-boot().catch((err) => {
-  // WebGL을 못 쓰는 기기에서도 인사는 전한다
-  console.error(err)
-  document.body.classList.add('ready', 'flat')
-  hud.update(REVEAL + 3)
-})
+// WebGL을 못 쓰거나 준비가 끝나지 않는 기기에서도 인사는 전한다 (늦게라도 준비되면 애니메이션을 시작)
+const greet = () => { document.body.classList.add('ready', 'flat'); hud.update(REVEAL + 3) }
+const rescue = setTimeout(greet, 12000)
+boot().catch((err) => { console.error(err); clearTimeout(rescue); greet() })
